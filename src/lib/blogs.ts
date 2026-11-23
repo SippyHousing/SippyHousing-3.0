@@ -327,7 +327,7 @@ const LOCAL_BLOGS: BlogPost[] = [
     author: "Sippy Housing",
     tags: ["1 Bedroom Apartment Dubai", "1 BHK Dubai", "Dubai Apartment Prices", "Dubai Rent", "Dubai Real Estate", "Dubai Marina", "JVC", "Business Bay", "2026"],
     read_time: 9,
-    published_at: "2026-11-22T10:00:00Z",
+    published_at: "2026-11-23T10:00:00Z",
     updated_at: null,
   },
   // Naya blog jodna ho toh bas yahan niche ek aur object copy-paste kar dein!

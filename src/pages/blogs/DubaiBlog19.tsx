@@ -257,7 +257,7 @@ export default function BlogPost19() {
               </span>
               <span className="inline-flex items-center gap-1">
                 <Calendar className="h-4 w-4" />
-                Nov 22, 2026
+                Nov 23, 2026
               </span>
               <span className="inline-flex items-center gap-1">
                 <Clock className="h-4 w-4" />
@@ -598,7 +598,8 @@ export default function BlogPost19() {
               <p>
                 You can also compare different property sizes and investment locations through our guide:{" "}
                 <Link
-                  to="/blog/where-can-you-find-the-best-studio-apartments-in-dubai-prices-areas-and-investment-potential"
+                  to="/blog/where-can-you-find-the-best-studio-apartments-in-dubai-prices-areas-investment-potential"
+                           
                   className={linkClass}
                 >
                   Where Can You Find the Best Studio Apartments in Dubai? Prices, Areas and Investment Potential
