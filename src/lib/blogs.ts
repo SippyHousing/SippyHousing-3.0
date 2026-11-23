@@ -317,6 +317,19 @@ const LOCAL_BLOGS: BlogPost[] = [
     published_at: "2026-11-21T10:00:00Z",
     updated_at: null,
   },
+    {
+    id: "19",
+    slug: "how-much-does-a-1-bedroom-apartment-in-dubai-cost-prices-rent-and-best-locations-explained",
+    title: "How Much Does a 1 Bedroom Apartment in Dubai Cost? Prices, Rent and Best Locations Explained",
+    excerpt: "Find out how much a 1 bedroom apartment in Dubai costs in 2026, including area-wise sale prices, annual rents, best locations, rental yield and what to check before buying.",
+    cover_image: "/blogimg19.jpeg",
+    category: "Dubai Real Estate",
+    author: "Sippy Housing",
+    tags: ["1 Bedroom Apartment Dubai", "1 BHK Dubai", "Dubai Apartment Prices", "Dubai Rent", "Dubai Real Estate", "Dubai Marina", "JVC", "Business Bay", "2026"],
+    read_time: 9,
+    published_at: "2026-11-22T10:00:00Z",
+    updated_at: null,
+  },
   // Naya blog jodna ho toh bas yahan niche ek aur object copy-paste kar dein!
 ];
 
