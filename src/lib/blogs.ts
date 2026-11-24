@@ -330,6 +330,19 @@ const LOCAL_BLOGS: BlogPost[] = [
     published_at: "2026-11-23T10:00:00Z",
     updated_at: null,
   },
+    {
+    id: "20",
+    slug: "which-luxury-apartments-in-dubai-are-best-for-high-net-worth-buyers",
+    title: "Which Luxury Apartments in Dubai Are Best for High-Net-Worth Buyers?",
+    excerpt: "Explore the best luxury apartments in Dubai for high-net-worth buyers in 2026, compare Palm Jumeirah, Downtown, Bluewaters, Dubai Marina, Dubai Hills and Al Barari, and learn what to check before buying.",
+    cover_image: "/blogimg20.jpeg",
+    category: "Luxury Real Estate",
+    author: "Sippy Housing",
+    tags: ["Luxury Apartments Dubai", "High-Net-Worth Buyers", "Palm Jumeirah", "Downtown Dubai", "Bluewaters Island", "Dubai Hills Estate", "Al Barari", "Branded Residences", "2026"],
+    read_time: 10,
+    published_at: "2026-11-24T10:00:00Z",
+    updated_at: null,
+  },
   // Naya blog jodna ho toh bas yahan niche ek aur object copy-paste kar dein!
 ];
 

@@ -1363,7 +1363,7 @@ import BlogPost2 from "@/pages/blogs/DubaiBlog2";
 import BlogPost3 from "@/pages/blogs/DubaiBlog3";
 import BlogPost4 from "@/pages/blogs/DubaiBlog4";
 import BlogPost5 from "@/pages/blogs/DubaiBlog5"; // <-- Blog 5 added
- import BlogPost6 from "@/pages/blogs/DubaiBlog6"; // <-- Blog 5 added
+import BlogPost6 from "@/pages/blogs/DubaiBlog6"; // <-- Blog 5 added
 import BlogPost7 from "@/pages/blogs/DubaiBlog7"; // <-- Blog 5 added
 import BlogPost8 from "@/pages/blogs/DubaiBlog8"; // <-- Blog 5 added
 import BlogPost9 from "@/pages/blogs/DubaiBlog9"; // <-- Blog 5 added
@@ -1377,6 +1377,7 @@ import BlogPost16 from "@/pages/blogs/DubaiBlog16";
 import BlogPost17 from "@/pages/blogs/DubaiBlog17";
 import BlogPost18 from "@/pages/blogs/DubaiBlog18";
 import BlogPost19 from "@/pages/blogs/DubaiBlog19";
+import BlogPost20 from "@/pages/blogs/DubaiBlog20";
 // 2. Map each slug from your blog.ts to its component!
 const BLOGS: Record<string, React.ComponentType> = {
   // Blog 1
@@ -1410,6 +1411,7 @@ const BLOGS: Record<string, React.ComponentType> = {
   "what-are-dubai-property-registration-fees-in-2026-dld-fees-and-total-buying-costs-explained":BlogPost17,
     "best-areas-to-invest-in-dubai-property-in-2026-which-location-should-you-choose":BlogPost18,
     "how-much-does-a-1-bedroom-apartment-in-dubai-cost-prices-rent-and-best-locations-explained":BlogPost19,
+    "which-luxury-apartments-in-dubai-are-best-for-high-net-worth-buyers":BlogPost20
 };
 
 export default function BlogPostPage() {
