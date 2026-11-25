@@ -343,6 +343,19 @@ const LOCAL_BLOGS: BlogPost[] = [
     published_at: "2026-11-24T10:00:00Z",
     updated_at: null,
   },
+    {
+    id: "21",
+    slug: "dubai-vs-mumbai-real-estate-where-should-you-invest",
+    title: "Dubai vs Mumbai Real Estate: Where Should You Invest?",
+    excerpt: "Compare Dubai and Mumbai real estate in 2026 across property prices, rental potential, ownership rules, costs, tax and currency considerations to decide where Indian buyers should invest.",
+    cover_image: "/blogimg21.jpeg",
+    category: "Investment Guide",
+    author: "Sippy Housing",
+    tags: ["Dubai vs Mumbai", "Dubai Real Estate", "Mumbai Real Estate", "Indian Buyers", "NRI Property Investment", "Rental Yield", "FEMA & LRS", "Property Investment", "2026"],
+    read_time: 10,
+    published_at: "2026-11-25T10:00:00Z",
+    updated_at: null,
+  },
   // Naya blog jodna ho toh bas yahan niche ek aur object copy-paste kar dein!
 ];
 
