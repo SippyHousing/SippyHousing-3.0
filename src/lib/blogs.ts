@@ -356,6 +356,19 @@ const LOCAL_BLOGS: BlogPost[] = [
     published_at: "2026-11-25T10:00:00Z",
     updated_at: null,
   },
+    {
+    id: "22",
+    slug: "is-dubai-real-estate-a-good-investment-in-2026",
+    title: "Is Dubai Real Estate a Good Investment in 2026?",
+    excerpt: "Is Dubai real estate a good investment in 2026? Explore rental income, rental yield, market risks, property types, popular locations, buying costs and what to check before investing.",
+    cover_image: "/blogimg22.jpeg",
+    category: "Investment Guide",
+    author: "Sippy Housing",
+    tags: ["Dubai Real Estate Investment", "Rental Yield", "Dubai Property Market", "Off-Plan Property", "Foreign Buyers", "Dubai Marina", "Business Bay", "Dubai South", "2026"],
+    read_time: 10,
+    published_at: "2026-11-26T10:00:00Z",
+    updated_at: null,
+  },
   // Naya blog jodna ho toh bas yahan niche ek aur object copy-paste kar dein!
 ];
 

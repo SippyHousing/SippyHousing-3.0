@@ -1379,6 +1379,7 @@ import BlogPost18 from "@/pages/blogs/DubaiBlog18";
 import BlogPost19 from "@/pages/blogs/DubaiBlog19";
 import BlogPost20 from "@/pages/blogs/DubaiBlog20";
 import BlogPost21 from "@/pages/blogs/DubaiBlog21";
+import BlogPost22 from "@/pages/blogs/DubaiBlog22";
 // 2. Map each slug from your blog.ts to its component!
 const BLOGS: Record<string, React.ComponentType> = {
   // Blog 1
@@ -1414,6 +1415,7 @@ const BLOGS: Record<string, React.ComponentType> = {
     "how-much-does-a-1-bedroom-apartment-in-dubai-cost-prices-rent-and-best-locations-explained":BlogPost19,
     "which-luxury-apartments-in-dubai-are-best-for-high-net-worth-buyers":BlogPost20,
     "dubai-vs-mumbai-real-estate-where-should-you-invest":BlogPost21,
+     "is-dubai-real-estate-a-good-investment-in-2026":BlogPost22,
 
 };
 
