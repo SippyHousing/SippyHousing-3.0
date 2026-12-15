@@ -428,6 +428,8 @@ import {
   Eye,
   Edit,
   Trash2,
+  Archive,
+  ArchiveRestore,
   Key,
   Calendar,
   Phone,
@@ -510,7 +512,7 @@ const AllProperties = () => {
       setLoading(true);
       setError(null);
       setPropertyImages({});
-      const data = await propertyService.getAllProperties();
+      const data = await propertyService.getAllPropertiesForAdmin();
       setProperties(data);
       // Render list immediately; images continue loading in background.
       setLoading(false);
@@ -597,6 +599,27 @@ const AllProperties = () => {
       fetchProperties();
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Failed to delete property';
+      toast({
+        title: "Error",
+        description: errorMessage,
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleToggleArchive = async (property: Property) => {
+    const shouldArchive = !property.is_archived;
+    try {
+      await propertyService.updateProperty(property.id, { is_archived: shouldArchive });
+      toast({
+        title: shouldArchive ? "Property archived" : "Property restored",
+        description: shouldArchive
+          ? `${property.building} is now hidden from the public website.`
+          : `${property.building} is visible on the public website again.`,
+      });
+      await fetchProperties();
+    } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : "Failed to update property visibility";
       toast({
         title: "Error",
         description: errorMessage,
@@ -732,7 +755,7 @@ const AllProperties = () => {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProperties.map((property) => (
-            <Card key={property.id} className="hover:shadow-lg transition-shadow">
+            <Card key={property.id} className={`hover:shadow-lg transition-shadow ${property.is_archived ? "border-amber-300 bg-amber-50/40" : ""}`}>
               {/* Property Image */}
               {propertyImages[property.id] && propertyImages[property.id].length > 0 && (
                 <div className="relative h-48 overflow-hidden rounded-t-lg">
@@ -756,6 +779,7 @@ const AllProperties = () => {
                     <CardTitle className="text-lg">{property.building}</CardTitle>
                   </div>
                   <div className="flex flex-col gap-1">
+                    {property.is_archived && <Badge className="bg-amber-100 text-amber-800">Archived</Badge>}
                     {getPropertyTypeBadge(property.property_type)}
                     {getUsageTypeBadge(property.usage_type)}
                   </div>
@@ -820,7 +844,7 @@ const AllProperties = () => {
                 )}
 
                 {/* Action Buttons */}
-                <div className="flex space-x-2 pt-2">
+                <div className="flex flex-wrap gap-2 pt-2">
                   <Button variant="outline" size="sm" className="flex-1" onClick={() => navigate(`/admin/edit-property/${property.id}`)}>
                     <Eye className="h-4 w-4 mr-1" />
                     View
@@ -831,6 +855,16 @@ const AllProperties = () => {
                     onClick={() => navigate(`/admin/edit-property/${property.id}`)}
                   >
                     <Edit className="h-4 w-4" />
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className={property.is_archived ? "text-green-700 hover:text-green-800" : "text-amber-700 hover:text-amber-800"}
+                    onClick={() => handleToggleArchive(property)}
+                    aria-label={property.is_archived ? `Restore ${property.building}` : `Archive ${property.building}`}
+                  >
+                    {property.is_archived ? <ArchiveRestore className="h-4 w-4 mr-1" /> : <Archive className="h-4 w-4 mr-1" />}
+                    {property.is_archived ? "Restore" : "Archive"}
                   </Button>
                   <AlertDialog>
                     <AlertDialogTrigger asChild>

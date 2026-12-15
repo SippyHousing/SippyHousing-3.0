@@ -3,6 +3,8 @@
 ## Overview
 This migration adds all necessary columns to support the 7 property categories with their specific fields.
 
+Property archive controls are added separately in `010_property_archiving.sql`. Run that migration to add the `is_archived` field and ensure archived properties are hidden from visitors while remaining available to authenticated admins.
+
 ## Migration File
 `001_add_category_based_fields.sql`
 

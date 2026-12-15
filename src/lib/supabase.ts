@@ -27,6 +27,7 @@ export interface Property {
   // Primary key and timestamps
   id: string
   created_at: string
+  is_archived?: boolean
 
   // for internal use and general identification for Admin can access all finders and user 
   property_code?: string;

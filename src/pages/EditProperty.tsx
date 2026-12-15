@@ -225,7 +225,7 @@ const EditProperty = () => {
       setIsLoading(true);
       if (!id) return;
 
-      const data = await propertyService.getPropertyById(id);
+      const data = await propertyService.getPropertyById(id, true);
       setProperty(data);
 
       if (data) {

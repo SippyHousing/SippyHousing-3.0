@@ -18,6 +18,7 @@ export const propertyService = {
       const { data, error } = await supabase
         .from('properties')
         .select('*')
+        .eq('is_archived', false)
         .order('created_at', { ascending: false })
 
       if (error) {
@@ -31,6 +32,25 @@ export const propertyService = {
     }
   },
 
+  // Admin listing includes archived properties so they can be restored.
+  async getAllPropertiesForAdmin(): Promise<Property[]> {
+    try {
+      const { data, error } = await supabase
+        .from('properties')
+        .select('*')
+        .order('created_at', { ascending: false })
+
+      if (error) {
+        throw new Error(`Error fetching properties: ${error.message}`)
+      }
+
+      return data || []
+    } catch (error) {
+      console.error('Error in getAllPropertiesForAdmin:', error)
+      throw error
+    }
+  },
+
   // Fetch properties by property_type (New, Rental, Resale)
   async getPropertiesByType(propertyType: string): Promise<Property[]> {
     try {
@@ -38,6 +58,7 @@ export const propertyService = {
         .from('properties')
         .select('*')
         .eq('property_type', propertyType)
+        .eq('is_archived', false)
         .order('created_at', { ascending: false })
 
       if (error) {
@@ -58,6 +79,7 @@ export const propertyService = {
         .from('properties')
         .select('*')
         .eq('usage_type', usageType)
+        .eq('is_archived', false)
         .order('created_at', { ascending: false })
 
       if (error) {
@@ -72,13 +94,15 @@ export const propertyService = {
   },
 
   // Get property by ID
-  async getPropertyById(id: string): Promise<Property | null> {
+  async getPropertyById(id: string, includeArchived = false): Promise<Property | null> {
     try {
-      const { data, error } = await supabase
+      let query = supabase
         .from('properties')
         .select('*')
         .eq('id', id)
-        .single()
+      if (!includeArchived) query = query.eq('is_archived', false)
+
+      const { data, error } = await query.maybeSingle()
 
       if (error) {
         throw new Error(`Error fetching property: ${error.message}`)
@@ -322,6 +346,7 @@ export const propertyService = {
       const { data, error } = await supabase
         .from('properties')
         .select('*')
+        .eq('is_archived', false)
         .order('created_at', { ascending: false })
 
       if (error) {
@@ -343,6 +368,7 @@ export const propertyService = {
         .from('properties')
         .select('*')
         .or(`primary_category.eq.${categorySlug},category_assignments.cs.{${categorySlug}}`)
+        .eq('is_archived', false)
         .order('created_at', { ascending: false })
 
       if (error) {
@@ -368,6 +394,7 @@ export const propertyService = {
       const { data, error } = await supabase
         .from('properties')
         .select('*')
+        .eq('is_archived', false)
         .order('created_at', { ascending: false })
 
       if (error) {
@@ -401,6 +428,7 @@ export const propertyService = {
       const { data, error } = await supabase
         .from('properties')
         .select('*')
+        .eq('is_archived', false)
         .order('created_at', { ascending: false })
 
       if (error) {
